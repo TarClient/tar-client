@@ -31,7 +31,7 @@ public final class EmotePose {
             case "facepalm" -> {float reach=ease(t/.45);p.rightArm=-2.65f*reach;p.rightRoll=-.32f*reach;p.rightYaw=-.2f*reach;p.head=.25f*reach;p.headRoll=(float)Math.sin(t*2)*.06f;}
             case "frontflip" -> {
                 double cycle=t%3;float flight=(float)Math.clamp((cycle-.35)/1.15,0,1);
-                p.pivot=.95f;p.tilt=flight*(float)(Math.PI*2);p.lift=cycle<.35?-.12f*ease(cycle/.35):(float)Math.sin(flight*Math.PI)*1.05f;
+                p.pivot=.95f;p.tilt=flight*(float)(Math.PI*2);p.lift=(float)Math.sin(flight*Math.PI)*1.05f;
                 float tuck=(float)Math.sin(flight*Math.PI);p.leftLeg=p.rightLeg=-1.15f*tuck;p.leftArm=p.rightArm=-2.6f*tuck;
             }
             case "breakdance" -> {
@@ -40,12 +40,12 @@ public final class EmotePose {
                 p.leftArm=-2.6f;p.rightArm=-1.7f;p.leftRoll=-.4f;p.rightRoll=.55f;
             }
             case "handstand" -> {
-                p.pivot=1.25f;p.tilt=(float)Math.PI;p.leftArm=p.rightArm=-(float)Math.PI;
+                p.pivot=.95f;p.tilt=(float)Math.PI;p.leftArm=p.rightArm=-(float)Math.PI;
                 p.leftRoll=-.08f;p.rightRoll=.08f;p.leftLegRoll=-.18f;p.rightLegRoll=.18f;
                 p.roll=(float)Math.sin(t*2)*.045f;p.head=-.15f;
             }
             case "nosepicking" -> {p.rightArm=-2.25f+(float)Math.sin(t*9)*.035f;p.rightYaw=-.42f;p.rightRoll=-.38f;p.head=.12f;p.headRoll=.08f;}
-            case "twerking" -> {p.body=.65f;p.head=-.3f;p.leftLeg=p.rightLeg=-.2f;p.leftLegRoll=-.24f;p.rightLegRoll=.24f;p.leftArm=p.rightArm=-.55f;p.lift=-.15f+(float)Math.sin(t*10)*.06f;p.roll=(float)Math.sin(t*5)*.09f;}
+            case "twerking" -> {p.body=.65f;p.head=-.3f;p.leftLeg=p.rightLeg=-.2f;p.leftLegRoll=-.24f;p.rightLegRoll=.24f;p.leftArm=p.rightArm=-.55f;p.lift=.01f+(float)Math.abs(Math.sin(t*10))*.03f;p.roll=(float)Math.sin(t*5)*.09f;}
             case "helicopter" -> {p.leftRoll=-(float)Math.PI/2;p.rightRoll=(float)Math.PI/2;p.turn=(float)(t*9);p.leftLegRoll=-.15f;p.rightLegRoll=.15f;p.lift=.08f+(float)Math.sin(t*6)*.05f;}
             case "carameldance" -> {p.leftArm=p.rightArm=-2.9f;p.leftRoll=-.28f+(float)s*.2f;p.rightRoll=.28f+(float)s*.2f;p.roll=(float)s*.16f;p.headRoll=-p.roll;p.leftLeg=(float)c*.16f;p.rightLeg=-p.leftLeg;p.lift=(float)Math.abs(c)*.06f;}
             case "dog" -> {p.dog=1;}
