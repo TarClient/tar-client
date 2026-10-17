@@ -70,8 +70,11 @@ public final class CosmeticsRenderer extends FeatureRenderer<PlayerEntityRenderS
     }
     private static void cube(MatrixStack m,OrderedRenderCommandQueue q,int light,int color,float x,float y,float z,float w,float h,float d,boolean glow){m.push();m.translate(x/16f,y/16f,z/16f);m.scale(w,h,d);q.submitModelPart(CUBE,m,glow?GLOW:SOLID,glow?LightmapTextureManager.MAX_LIGHT_COORDINATE:light,OverlayTexture.DEFAULT_UV,null,color,null);m.pop();}
     public void render(MatrixStack m,OrderedRenderCommandQueue q,int light,PlayerEntityRenderState state,float yaw,float pitch){
-        var look=SocialRuntime.look(state);if(look==null||look.cosmetics().isEmpty()||state.invisible)return;
+        var look=SocialRuntime.look(state);if(look==null||state.invisible)return;
         var model=getContextModel();model.setAngles(state);float time=state.age/20f;
+        var pose=SocialRuntime.pose(state);
+        if(pose!=null){EmotePropsRenderer.render(m,q,light,model,pose);if(pose.dog>0)return;}
+        if(look.cosmetics().isEmpty())return;
         for(String id:look.cosmetics()){
             m.push();
             boolean head=id.endsWith("halo")||id.equals("demonhorns")||id.endsWith("bandana")||id.equals("basiccap");

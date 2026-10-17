@@ -1,4 +1,4 @@
-export const EMOTES=['lean','moonwalk','backflip','ironman','ratdance','worm','sit','lay','dab','wave','animerun','tpose','clap','ascend','griddy','o7'];
+export const EMOTES=['lean','moonwalk','backflip','ironman','ratdance','worm','sit','lay','dab','wave','animerun','tpose','clap','ascend','griddy','o7','floss','facepalm','frontflip','breakdance','handstand','nosepicking','twerking','helicopter','carameldance','dog','trip','bed','pizza','block','bubblegum'];
 export const COSMETICS={angelwings:'wings',demonwings:'wings',fairywings:'wings',butterflywings:'wings',demonhorns:'head',angelhalo:'head',purplehalo:'head',greenhalo:'head',bluehalo:'head',katana:'hip',blackbandana:'face',whitebandana:'face',basicbandana:'face',greatsword:'back',basiccap:'head',oceancape:'back',lightningcape:'back',blossomcape:'back',nethercape:'back',basiccape:'back'};
 const json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'no-store'}});
 const uuid=x=>typeof x==='string'&&/^[a-f0-9]{32}$/.test(x);
@@ -75,7 +75,7 @@ export class Social {
     if(path==='/v1/social/emote'){
       if(!EMOTES.includes(body.emote)&&body.emote!=='')return json({error:'Unknown emote'},400);
       if(!this.hub.allow('emote:'+me,20,now))return json({error:'Please slow down'},429);
-      const until=body.emote?now+(['sit','lay','tpose'].includes(body.emote)?120000:15000):0;
+      const until=body.emote?now+(['sit','lay','tpose','handstand','dog','bed','block'].includes(body.emote)?120000:15000):0;
       this.db.exec("INSERT INTO looks VALUES(?,'[]',?,?,?) ON CONFLICT(uuid) DO UPDATE SET emote=excluded.emote,started=excluded.started,until=excluded.until",me,body.emote,now,until);return json({emote:body.emote,started:now,until});
     }
     if(path==='/v1/social/presence'){

@@ -7,7 +7,7 @@ import java.nio.file.*;
 import static org.junit.jupiter.api.Assertions.*;
 class SocialTest {
     @Test void everyRequestedItemIsAvailableAndHasAUniqueId(){
-        assertEquals(16,SocialCatalog.EMOTES.size());assertEquals(20,SocialCatalog.COSMETICS.size());
+        assertEquals(31,SocialCatalog.EMOTES.size());assertEquals(20,SocialCatalog.COSMETICS.size());
         var ids=new HashSet<String>();for(var item:SocialCatalog.EMOTES){assertTrue(ids.add(item.id()));assertTrue(item.toString().endsWith("Free"));}for(var item:SocialCatalog.COSMETICS){assertTrue(ids.add(item.id()));assertTrue(item.toString().endsWith("Free"));}
     }
     @Test void equippingReplacesOnlyItsSlotAndClickingAgainRemoves(){

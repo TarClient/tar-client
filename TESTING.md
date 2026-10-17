@@ -1,3 +1,11 @@
+# 1.1.8 free emote expansion — 17 October 2026
+
+Local mod and launcher compilation passed. All 30 Node community/verifier tests passed, including authenticated transmission and stopping of all fifteen new IDs without changing equipment or another player's appearance. Three new Java tests cover flip landing/trip recovery, exclusive prop state and bubble inflation/pop, and non-finite clock inputs. All nine local social/animation tests passed after restoring network permission for Java HttpClient's loopback socket. Full Windows CI runs the complete suite independently.
+
+Checked Minecraft 1.21.11 PlayerEntityModel bytecode to retain spectator visibility when restoring a dog-transformed model. The dog hides only copied render-state equipment and model parts; game inventory, hitboxes and movement are untouched. Source catalogs and translated keybind labels contain all 31 emotes. Flip, handstand, trip and bed poses use a render pivot above the feet.
+
+Live visual acceptance remains pending: all fifteen animations in first/third person, dog exit into ordinary/spectator rendering, skin overlays, armor and held items, bed/pizza/shield/bubble attachment, floor clearance, and synchronized playback between two updated clients. Automated tests do not validate their visual quality. The previous executable malware-review concern remains separate.
+
 # 1.1.7 demon horn redesign — 17 October 2026
 
 Replaced upright segmented horns with a mirrored, four-section hooked model. Broad roots intersect the scalp; the taper sweeps outward and backward to narrow charcoal tips. Geometry is constructed once and follows the existing head transform. Local compilation passed against the Minecraft/Fabric API. An offline geometry preview checks front and angled silhouettes and attachment; it is not an in-game rendering test.

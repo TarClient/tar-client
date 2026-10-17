@@ -40,7 +40,7 @@ test('message retry is idempotent and text/size validation rejects control forma
  for(const text of ['','x'.repeat(1001),'\u00a7khidden','bad\x00'])assert.equal((await s.send('social/send',{target:B,text,nonce:'other123456789012'},a)).status,400);
 });
 test('all requested items are free and equipment cannot forge unknown or duplicate slots',async()=>{
- const s=setup(),a=await s.login(A,'Alice');assert.equal(EMOTES.length,16);assert.equal(Object.keys(COSMETICS).length,20);
+ const s=setup(),a=await s.login(A,'Alice');assert.equal(EMOTES.length,31);assert.equal(Object.keys(COSMETICS).length,20);
  for(const id of Object.keys(COSMETICS))assert.equal((await s.send('social/equip',{cosmetics:[id],uuid:B},a)).status,200);
  for(const cosmetics of [['nope'],['angelhalo','bluehalo'],[{}],[['angelwings']]])assert.equal((await s.send('social/equip',{cosmetics},a)).status,400);
  assert.equal(s.db.prepare('SELECT count(*) n FROM looks WHERE uuid=?').get(B).n,0);
@@ -58,6 +58,22 @@ test('emotes/presence are authenticated, expire, and leave clears shared state',
 test('launcher and in-game sessions coexist without logging each other out',async()=>{
  const s=setup(),first=await s.login(A,'Alice'),second=await s.login(A,'Alice');
  assert.equal((await s.send('social/state',{},first)).status,200);assert.equal((await s.send('social/state',{},second)).status,200);
+});
+
+test('all fifteen new emotes reach other players, preserve equipment and stop cleanly',async()=>{
+ const s=setup(),a=await s.login(A,'Alice'),b=await s.login(B,'Bob');
+ await s.send('social/equip',{cosmetics:['angelwings']},a);
+ await s.send('social/presence',{players:[]},a);
+ for(const emote of ['floss','facepalm','frontflip','breakdance','handstand','nosepicking','twerking','helicopter','carameldance','dog','trip','bed','pizza','block','bubblegum']){
+  const response=await s.send('social/emote',{emote,uuid:B},a);assert.equal(response.status,200,emote);
+  const received=await (await s.send('social/presence',{players:[A]},b)).json();
+  assert.equal(received.players[A].emote,emote);assert.deepEqual(received.players[A].cosmetics,['angelwings']);
+  assert.ok(received.players[A].until>received.now);assert.ok(received.players[A].started<=received.now);
+ }
+ assert.equal((await s.send('social/emote',{emote:'invented'},a)).status,400);
+ assert.equal((await s.send('social/emote',{emote:''},a)).status,200);
+ assert.equal((await (await s.send('social/presence',{players:[A]},b)).json()).players[A].emote,'');
+ assert.equal(s.db.prepare('SELECT count(*) n FROM looks WHERE uuid=?').get(B).n,0);
 });
 test('a block added during username lookup prevents a pending request',async()=>{
  const s=setup(),a=await s.login(A,'Alice');s.hub.env.MOJANG_FETCH=async()=>{s.db.prepare('INSERT INTO blocks VALUES(?,?)').run(B,A);return Response.json({id:B,name:'Bob'});};

@@ -7,6 +7,12 @@
 
 A free, open-source Windows launcher for **Minecraft Java 1.21.11 / Fabric 0.19.5**, with the bundled Tar Client cosmetic and HUD mod. Published by **Tarre Industries**, a project name rather than a registered company or verified Windows publisher.
 
+## Optional 1.1.8: fifteen more free emotes
+
+Adds 15 free emotes: Floss, Face palm, Front flip, Breakdance, Handstand, Nose picking, Twerking, Helicopter, Caramel dance, Dog transformation, Trip, Laying in bed, Pizza, Block and Bubblegum bubble. Select them in Right Shift > Friends & style > Emotes; assign keys through Keybinds. The dog is a temporary four-legged model with animated ears and tail. Bed, pizza, defensive shield and bubblegum have visible models. Other players need this update to render the new animations. These are visual effects only: no movement, inventory, collision or combat changes.
+
+Handstand, dog, bed and block poses can last up to two minutes; other new emotes last 15 seconds. Stop emote clears the pose, and the existing sharing/privacy controls apply. This remains an unsigned preview requiring manual installation.
+
 ## Optional 1.1.7: redesigned demon horns
 
 Demon horns have a broad, angular root and a tapered hook that sweeps outward and behind the head. Deep crimson transitions to charcoal tips; the previous pale rounded segments and rings are removed. The model remains attached to head movement. Includes the animated storm cape and larger wings. This remains an unsigned preview requiring manual installation.
