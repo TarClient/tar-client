@@ -7,6 +7,10 @@
 
 A free, open-source Windows launcher for **Minecraft Java 1.21.11 / Fabric 0.19.5**, with the bundled Tar Client cosmetic and HUD mod. Published by **Tarre Industries**, a project name rather than a registered company or verified Windows publisher.
 
+## Optional 1.1.9: emote wheel and No Fog
+
+Assign “Hold for emote wheel” in Minecraft Controls. Hold the key, point at an emote and release to play. Scroll to change pages, or press Escape to cancel. No Fog now extends terrain and sky fog distances. The fluid option controls water and lava separately. The mod compiles locally. In-game rendering still needs verification.
+
 ## Optional 1.1.8: fifteen more free emotes
 
 Adds 15 free emotes: Floss, Face palm, Front flip, Breakdance, Handstand, Nose picking, Twerking, Helicopter, Caramel dance, Dog transformation, Trip, Laying in bed, Pizza, Block and Bubblegum bubble. Select them in Right Shift > Friends & style > Emotes; assign keys through Keybinds. The dog is a temporary four-legged model with animated ears and tail. Bed, pizza, defensive shield and bubblegum have visible models. Other players need this update to render the new animations. These are visual effects only: no movement, inventory, collision or combat changes.

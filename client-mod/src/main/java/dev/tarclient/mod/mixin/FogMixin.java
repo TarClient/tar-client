@@ -16,6 +16,9 @@ public class FogMixin {
         if(!TarClient.CONFIG.on("nofog"))return;
         var client=MinecraftClient.getInstance();if(client.gameRenderer==null)return;
         if(!TarClient.CONFIG.bool("nofog","fluids")&&client.gameRenderer.getCamera().getSubmersionType()!=CameraSubmersionType.NONE)return;
-        buffer.position(position);Std140Builder.intoBuffer(buffer).putVec4(color).putFloat(1.0e8f).putFloat(1.1e8f).putFloat(1.0e8f).putFloat(1.1e8f).putFloat(1.1e8f).putFloat(1.1e8f);ci.cancel();
+        // Keep the fog color for the sky, but move every fog endpoint beyond the scene.
+        buffer.position(position);Std140Builder.intoBuffer(buffer).putVec4(color)
+            .putFloat(0).putFloat(1.0e8f).putFloat(0).putFloat(1.0e8f)
+            .putFloat(1.0e8f).putFloat(1.0e8f);ci.cancel();
     }
 }
